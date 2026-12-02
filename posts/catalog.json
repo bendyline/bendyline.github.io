@@ -296,7 +296,7 @@
       "format": "html",
       "title": "Local AI Task Strategies",
       "firstPublishedDate": "2026-11-20T23:28:16Z",
-      "lastModifiedDate": "2026-11-28T16:33:27Z",
+      "lastModifiedDate": "2026-12-02T01:43:46Z",
       "theme": "gezellig",
       "outline": [
         {
@@ -304,35 +304,119 @@
           "title": "Local AI Task Strategies"
         },
         {
+          "level": 3,
+          "title": "Building a Couch: Lessons in AI Organizational Design"
+        },
+        {
+          "level": 3,
+          "title": "Local models are not as powerful as frontier, but have advantages"
+        },
+        {
+          "level": 3,
+          "title": "Local AI needs help to achieve its best"
+        },
+        {
           "level": 2,
           "title": "The Hypothesis: Highly Structured Tasks"
+        },
+        {
+          "level": 3,
+          "title": "Craftbooks structure knowledge work into rigorous phases"
+        },
+        {
+          "level": 3,
+          "title": "Distinct roles drive the workflow"
+        },
+        {
+          "level": 3,
+          "title": "Step gates keep models honest but add tradeoffs"
+        },
+        {
+          "level": 3,
+          "title": "Testing the stepwise crew design hypothesis"
         },
         {
           "level": 2,
           "title": "What we compared"
         },
         {
+          "level": 3,
+          "title": "Strategies differ in task division and testing location"
+        },
+        {
           "level": 2,
           "title": "Strategy Results"
+        },
+        {
+          "level": 3,
+          "title": "Goal-only strategy outperforms step-by-step on small models"
+        },
+        {
+          "level": 3,
+          "title": "Goal-only beats step-by-step on speed and code"
+        },
+        {
+          "level": 3,
+          "title": "Four reasons less structure helps small models"
         },
         {
           "level": 2,
           "title": "Moving to a new strategy for Gezel"
         },
         {
+          "level": 3,
+          "title": "Gezel shifts to contract evaluation"
+        },
+        {
+          "level": 3,
+          "title": "Review phases refine outcomes"
+        },
+        {
           "level": 2,
           "title": "Against raw harnesses"
+        },
+        {
+          "level": 3,
+          "title": "Goal contracts outperform bare harnesses"
+        },
+        {
+          "level": 3,
+          "title": "Gezel's default outperforms outside tools on task completion"
+        },
+        {
+          "level": 3,
+          "title": "Gezel kept paths; raw harnesses lost them"
         },
         {
           "level": 2,
           "title": "A frontier model: Claude Sonnet 5.5"
         },
         {
+          "level": 3,
+          "title": "A frontier model: Claude Sonnet 5.5"
+        },
+        {
+          "level": 3,
+          "title": "On a frontier model, strategy matters less than the contract"
+        },
+        {
+          "level": 3,
+          "title": "Contract gaps and cost gaps"
+        },
+        {
           "level": 2,
           "title": "Summary"
+        },
+        {
+          "level": 3,
+          "title": "Step-by-step is too fussy to get right"
+        },
+        {
+          "level": 3,
+          "title": "Contracts and craftbooks shape future model outcomes"
         }
       ],
-      "wordCount": 4130,
+      "wordCount": 4747,
       "excerpt": "https://youtu.be/q3xYowLhTY0",
       "contentHash": "8bdb9f8587d9979b14fd3220f813b6147d694868a917462e11476906e111ad51"
     },
@@ -380,6 +464,95 @@
       "wordCount": 2591,
       "excerpt": "This is the first in a series of articles on testing and evaluating local models. These tests compare complete Gezel/model/engine configurations across five computers. They show useful differences in inference speed and memory capacity.",
       "contentHash": "724c04368c35c2b6b3f71b17d890683551a1dd56e11a8b29cf9f70b7e848f2aa"
+    },
+    {
+      "path": "smallmodels.html",
+      "source": "smallmodels_files/smallmodels.md",
+      "format": "html",
+      "title": "Sixteen small AI models, one 12 GB laptop: what actually gets work done",
+      "firstPublishedDate": "2026-12-02T00:56:17Z",
+      "lastModifiedDate": "2026-12-02T01:58:09Z",
+      "outline": [
+        {
+          "level": 1,
+          "title": "Sixteen small AI models, one 12 GB laptop: what actually gets work done"
+        },
+        {
+          "level": 2,
+          "title": "How we tested"
+        },
+        {
+          "level": 2,
+          "title": "Two rounds, and the asterisk"
+        },
+        {
+          "level": 2,
+          "title": "The results"
+        },
+        {
+          "level": 2,
+          "title": "What we found"
+        },
+        {
+          "level": 3,
+          "title": "Ornith 1.5 9B is the one to beat"
+        },
+        {
+          "level": 3,
+          "title": "Spark-X2.6 4B plays above its size"
+        },
+        {
+          "level": 3,
+          "title": "A 27B model squeezed to two bits holds up, even half on the CPU"
+        },
+        {
+          "level": 3,
+          "title": "Fitting on the GPU matters more than size"
+        },
+        {
+          "level": 3,
+          "title": "At about 1 billion parameters, agentic work falls apart"
+        },
+        {
+          "level": 3,
+          "title": "The hardest task was cleaning up a spreadsheet"
+        },
+        {
+          "level": 3,
+          "title": "Productivity work is nearly solved, and complex work separates the models"
+        },
+        {
+          "level": 3,
+          "title": "Small models fail by finishing wrong or looping, not by being slow"
+        },
+        {
+          "level": 3,
+          "title": "Passing isn't the same as good"
+        },
+        {
+          "level": 3,
+          "title": "Power settings change the speeds"
+        },
+        {
+          "level": 2,
+          "title": "If you're choosing a model for a 12 GB laptop"
+        },
+        {
+          "level": 2,
+          "title": "Caveats"
+        },
+        {
+          "level": 2,
+          "title": "What's next"
+        },
+        {
+          "level": 2,
+          "title": "The data"
+        }
+      ],
+      "wordCount": 2678,
+      "excerpt": "Two rounds, 2,064 attempts and about 381 hours of AI work, all on one Windows gaming laptop.",
+      "contentHash": "b278052c2dea778d485d70efc59a046b26699dd7529e5d06336a706b74046149"
     }
   ]
 }

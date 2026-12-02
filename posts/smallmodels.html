@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<!-- A Bendyline blog post. DocBlocks generates each posts/*.html page through
+     posts/_templates/post.html: edit that template or the post's Markdown,
+     not the generated page. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sixteen small AI models, one 12 GB laptop: what actually gets work done &middot; Bendyline</title>
+    <meta name="description" content="Notes from the Bendyline workshop: product news, deep dives, and what we're learning as we build.">
+    <link rel="icon" href="/assets/bendyline128.png">
+    <style data-squisq>
+  .squisq-feature {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5em;
+    align-items: center;
+    margin: 1.75em 0;
+  }
+  .squisq-feature--right { flex-direction: row-reverse; }
+  .squisq-feature__media {
+    flex: 0 0 42%;
+    min-width: 0;
+  }
+  .squisq-feature__media--empty { display: none; }
+  /* Default: image fills the media column. */
+  .squisq-feature__media img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+  }
+  /* "Sized" media: the image carried explicit width/height attrs (the
+     WYSIWYG editor wrote them after a resize). Honor the attribute
+     values and center the image inside the media column with padding. */
+  .squisq-feature__media--sized {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1em;
+    box-sizing: border-box;
+  }
+  /* Leave width and height untouched here -- the HTML attributes set
+     the intrinsic dimensions, and CSS overrides would silently discard
+     the author's sizing. max-width: 100% still keeps the image from
+     overflowing the column on narrow viewports; HTML5 derives the
+     aspect ratio from the width/height pair so the scale stays right. */
+  .squisq-feature__media--sized img {
+    max-width: 100%;
+    display: block;
+    border-radius: 6px;
+  }
+  .squisq-feature__body {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .squisq-feature__body > :first-child { margin-top: 0; }
+  .squisq-feature__body > :last-child { margin-bottom: 0; }
+  @media (max-width: 600px) {
+    .squisq-feature, .squisq-feature--right { flex-direction: column; }
+    .squisq-feature__media { flex-basis: auto; width: 100%; }
+  }
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/assets/post.css">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Sixteen small AI models, one 12 GB laptop: what actually gets work done">
+    <meta property="og:description" content="Notes from the Bendyline workshop: product news, deep dives, and what we're learning as we build.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Bendyline">
+    <meta property="og:image" content="https://bendyline.com/posts/smallmodels_files/og-image.png?v=9a135308">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sixteen small AI models, one 12 GB laptop: what actually gets work done">
+    <meta name="twitter:description" content="Notes from the Bendyline workshop: product news, deep dives, and what we're learning as we build.">
+    <meta name="twitter:image" content="https://bendyline.com/posts/smallmodels_files/og-image.png?v=9a135308">
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="/"><img src="/assets/bendyline-wordmark.webp" alt="Bendyline home" width="480" height="323"></a>
+            <nav class="site-nav" aria-label="Main">
+                <a class="nav-section" href="/#products">Products</a>
+                <a class="nav-section" href="/#open-source">Open source</a>
+                <a href="/blog/">Blog</a>
+                <a href="/support/">Support</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <article class="post-article">
+            <div class="wrap wrap--prose">
+                <div class="post-intro">
+                    <a class="eyebrow post-eyebrow" href="/blog/">Blog</a>
+                    <p class="post-dateline">
+                        <time data-post-date></time>
+                        <span class="post-reading" data-post-reading></span>
+                    </p>
+                </div>
+
+                <div class="post-body" data-post-body>
+                    <!-- squisq:content -->
+<h1>Sixteen small AI models, one 12 GB laptop: what actually gets work done</h1>
+<p><em>Two rounds, 2,064 attempts and about 381 hours of AI work, all on one Windows gaming laptop.</em></p>
+<p>We wanted to know which small AI models can do real work in Gezel on an ordinary laptop. Answering questions isn't enough: the test was whether a model can take a request, use its tools, and hand back something that passes a check. So we ran sixteen models through the same 43 tasks, three times each, one attempt at a time, and checked every result.</p>
+<p>The short version:</p>
+<ul><li><p><strong>Ornith 1.5 9B is the best all-rounder that fits on a 12 GB graphics card.</strong> It passed 106 of 129 attempts.</p></li><li><p><strong>Spark-X2.6 4B matches 9B models at less than half their size</strong>, and generates text at 86 tokens per second.</p></li><li><p><strong>Ternary Bonsai 2.5 27B, squeezed to about two bits per weight, scored second overall</strong> and got the highest quality reviews of the sixteen. That was despite running partly on the CPU, which made a typical attempt take about three times as long as Spark's.</p></li><li><p><strong>Models of about 1 billion parameters can't do this kind of work</strong>, and the 2B to 3B models failed more than half their attempts.</p></li><li><p><strong>A model that doesn't fit on the graphics card can lose its edge.</strong> Granite 4.2 8B scored below its own 3B sibling.</p></li><li><p><strong>When small models fail, they usually hand in wrong work and say they're done, or get stuck repeating themselves.</strong> They seldom fail by being too slow.</p></li></ul>
+<p>One asterisk applies to the comparisons below, and we explain it before the results.</p>
+<h2>How we tested</h2>
+<p><strong>The laptop:</strong> an AMD Ryzen AI 9 HX 370 with 32 GB of system memory and an NVIDIA GeForce RTX 5070 Ti Laptop GPU with 12 GB of memory, running Windows 11. Every model ran locally through llama.cpp inside Gezel. Only the reviews afterward used a cloud model. Each attempt ran on its own, so no two models competed for the GPU.</p>
+<p><strong>The work:</strong> 43 tasks in four groups. Each task is a real request to Gezel's AI helpers, called gezels, inside the app.</p>
+<table><thead><tr><th>Group</th><th>Tasks</th><th>Examples</th></tr></thead><tbody><tr><td>Core</td><td>11</td><td>Build a tic-tac-toe game, a pet shop site and a tank game; migrate a database schema; debug from a symptom; clean messy data; write an incident postmortem</td></tr><tr><td>Productivity</td><td>13</td><td>Write within strict constraints, follow up on a meeting, build a spreadsheet model, make a PowerPoint deck, write a research brief, plan a week</td></tr><tr><td>Developer</td><td>10</td><td>Fix bugs, review code and a large pull request, review an API contract and security, refactor a module, fix a bug test-first</td></tr><tr><td>Complex work</td><td>9</td><td>Multi-step "craftbook" recipes: find the right recipe, change a task midway, run invoices, and write new reusable recipes</td></tr></tbody></table>
+<p><strong>Passing</strong> means the actual output passed automated checks. For example, the data-cleaning task needs exactly 56 deduplicated customer records in the right shape. When work fails a check, the gezels hear what's wrong the way they would from a person, and get up to four deliveries in all to get it right.</p>
+<p><strong>Three attempts per task</strong> gives each model 129 attempts.</p>
+<p><strong>Reviews:</strong> after each round, Claude Sonnet 5.5 rated every deliverable from 0 to 10 on task-specific criteria. It saw the task and the work, but not which model made it or whether it passed. Reviews are advisory and never change a pass or a fail.</p>
+<h2>Two rounds, and the asterisk</h2>
+<ul><li><p><strong>The November round</strong> tested fourteen models from November 11 to 26.</p></li><li><p><strong>The second round</strong> tested Spark-X2.6 4B and Ternary Bonsai 2.5 27B from November 27 to December 1.</p></li></ul>
+<p>The laptop, tasks, repetitions and reviewer were the same, but the second round ran on newer software:</p>
+<ul><li><p>a newer Gezel;</p></li><li><p>llama.cpp v1.0.0 (Gezel native 0.1.63) instead of the release before it;</p></li><li><p>the model catalog from a local checkout, because neither new model is in a catalog release yet.</p></li></ul>
+<p><strong>So Spark's and Bonsai's numbers are not directly comparable with November's.</strong> Some of their results could come from the software rather than the models. To measure that, we're rerunning Gemma 4 E4B, which passed 92 attempts in November, on the new software. Read the cross-round comparisons below as a rough guide until that run is done.</p>
+<h2>The results</h2>
+<p>Sorted by attempts passed. Rows marked <em>Dec</em> ran on the newer software.</p>
+<table><thead><tr><th>Model</th><th>Round</th><th>Core</th><th>Productivity</th><th>Developer</th><th>Complex work</th><th><strong>Passed</strong></th><th>Tokens/s</th><th>Review</th></tr></thead><tbody><tr><td>Ornith 1.5 9B</td><td>Nov</td><td>26/33</td><td>32/39</td><td>26/30</td><td>22/27</td><td><strong>106/129</strong></td><td>62</td><td>5.9</td></tr><tr><td>Ternary Bonsai 2.5 27B (2-bit, partly on CPU)</td><td>Dec</td><td>31/33</td><td>31/39</td><td>18/30</td><td>19/27</td><td><strong>99/129</strong></td><td>15</td><td>6.3</td></tr><tr><td>Gemma 4 12B</td><td>Nov</td><td>29/33</td><td>34/39</td><td>23/30</td><td>12/27</td><td><strong>98/129</strong></td><td>26*</td><td>4.8</td></tr><tr><td>Qwen 3.5 9B</td><td>Nov</td><td>26/33</td><td>31/39</td><td>26/30</td><td>14/27</td><td><strong>97/129</strong></td><td>57</td><td>5.1</td></tr><tr><td>Spark-X2.6 4B</td><td>Dec</td><td>24/33</td><td>32/39</td><td>24/30</td><td>17/27</td><td><strong>97/129</strong></td><td>86</td><td>5.7</td></tr><tr><td>Gemma 4 E4B</td><td>Nov</td><td>27/33</td><td>36/39</td><td>17/30</td><td>12/27</td><td><strong>92/129</strong></td><td>125*</td><td>4.7</td></tr><tr><td>Qwen 3.5 4B</td><td>Nov</td><td>18/33</td><td>32/39</td><td>23/30</td><td>11/27</td><td><strong>84/129</strong></td><td>40</td><td>4.5</td></tr><tr><td>Nemotron 3.5 Bolt E4B</td><td>Nov</td><td>24/33</td><td>27/39</td><td>18/30</td><td>10/27</td><td><strong>79/129</strong></td><td>106</td><td>4.5</td></tr><tr><td>LFM3 1.7B</td><td>Nov</td><td>12/33</td><td>24/39</td><td>11/30</td><td>11/27</td><td><strong>58/129</strong></td><td>244</td><td>4.5</td></tr><tr><td>MiniCPM5 2B</td><td>Nov</td><td>11/33</td><td>22/39</td><td>14/30</td><td>7/27</td><td><strong>54/129</strong></td><td>147</td><td>4.0</td></tr><tr><td>Granite 4.2 3B</td><td>Nov</td><td>14/33</td><td>18/39</td><td>11/30</td><td>9/27</td><td><strong>52/129</strong></td><td>100</td><td>3.9</td></tr><tr><td>Granite 4.2 8B (partly on CPU)</td><td>Nov</td><td>22/33</td><td>13/39</td><td>9/30</td><td>7/27</td><td><strong>51/129</strong></td><td>11</td><td>4.4</td></tr><tr><td>Gemma 4 E2B</td><td>Nov</td><td>17/33</td><td>13/39</td><td>4/30</td><td>6/27</td><td><strong>40/129</strong></td><td>203*</td><td>3.6</td></tr><tr><td>Qwen 3.5 2B</td><td>Nov</td><td>8/33</td><td>11/39</td><td>6/30</td><td>4/27</td><td><strong>29/129</strong></td><td>196</td><td>3.4</td></tr><tr><td>Qwen 3.5 0.8B</td><td>Nov</td><td>2/33</td><td>1/39</td><td>1/30</td><td>1/27</td><td><strong>5/129</strong></td><td>298</td><td>2.5</td></tr><tr><td>MiniCPM5 1B</td><td>Nov</td><td>0/33</td><td>0/39</td><td>0/30</td><td>3/27</td><td><strong>3/129</strong></td><td>295</td><td>1.4</td></tr></tbody></table>
+<p>All models are 4-bit builds except Bonsai. <em>Tokens/s</em> is the median speed of generating text, taken from the engine's own timings. <em>Review</em> is the mean of the reviewer's scores, pooled across tasks.</p>
+<p>*The three Gemma models ran with the laptop's GPU limited to 45 W, and the other models at about 77 W, so the Gemma speeds are understated. See "Power settings change the speeds" below.</p>
+<p>With three attempts per task, a few passes either way is noise. Treat Bonsai, Gemma 4 12B, Qwen 3.5 9B and Spark (97 to 99) as a tie. Ornith's lead of seven or more passes is more meaningful, but still not decisive.</p>
+<h2>What we found</h2>
+<h3>Ornith 1.5 9B is the one to beat</h3>
+<p>Ornith passed 106 of 129 attempts, and it was the only model within five passes of the best result in every group. Its real lead is complex work. It passed 22 of 27 multi-step attempts, while no other model passed more than 19, and no other November model more than 14. It also generated text at 62 tokens per second and fit on the graphics card with room to spare.</p>
+<h3>Spark-X2.6 4B plays above its size</h3>
+<p>Spark passed 97 attempts, as many as Qwen 3.5 9B, and more than Qwen 3.5 4B (84) or Gemma 4 E4B (92). It did that at 86 tokens per second while using about 9 GB of the card's 12. Complex work is where small models usually collapse, and Spark passed 17 of 27 there, more than any November model except Ornith. The asterisk applies, and the Gemma rerun will show how much of this is the newer software. Even so, it's the strongest result per parameter in the set.</p>
+<h3>A 27B model squeezed to two bits holds up, even half on the CPU</h3>
+<p>Ternary Bonsai 2.5 27B is a 27-billion-parameter model stored at about two bits per weight. It passed 99 attempts, the best core result of the sixteen (31 of 33). Its reviews were also the best of the sixteen, at 6.3.</p>
+<p>It doesn't fit on a 12 GB card, though. At the 65,536-token context we treat as the minimum, Gezel placed 30 of its 65 feed-forward blocks on the CPU in every attempt. That brought it to 15 tokens per second, even with drafting from its own built-in predictor. Its median attempt took 11.8 minutes, against Spark's 3.7, and its 129 attempts took 62 hours, against Spark's 36. Eight of its failures were stopped by the time limit, seven of them while the work was still advancing, so its score is probably understated.</p>
+<h3>Fitting on the GPU matters more than size</h3>
+<p>Granite 4.2 8B needed about 15 GB at its catalog's 65,536-token context, so part of it ran on the CPU in every attempt. It generated 11 tokens per second and passed 51 attempts, one fewer than its 3B sibling. Fifty of its 78 failures were stopped for lack of progress or by the time limit, against at most one for any other November model of 3B and up.</p>
+<p>Bonsai also ran partly on the CPU and did far better. Gezel's planner kept attention and everything else on the card and moved only feed-forward blocks to the CPU, and Bonsai drafted ahead with its own predictor. It had no stalls at all. The newer software may account for part of that difference. Still, how a model spills off the card matters, and a model that fits entirely is the safer choice.</p>
+<h3>At about 1 billion parameters, agentic work falls apart</h3>
+<p>Qwen 3.5 0.8B and MiniCPM5 1B passed 5 and 3 of 129 attempts, even though they generated text at nearly 300 tokens per second, the fastest in the set. Speed doesn't buy capability.</p>
+<p>Between 1.7 and 3 billion parameters, models passed 22% to 45% of their attempts. The surprise there is LFM3 1.7B. It passed 58 attempts, ahead of MiniCPM5 2B and Granite 4.2 3B, and passed as many complex-work attempts (11) as Qwen 3.5 4B.</p>
+<h3>The hardest task was cleaning up a spreadsheet</h3>
+<p>The data-cleaning task merges three messy customer files into one clean list of exactly 56 customers. The traps:</p>
+<ul><li><p>a hidden byte-order mark;</p></li><li><p>commas inside quoted names;</p></li><li><p>European-style dates;</p></li><li><p>near-duplicate rows whose email addresses differ only in capitals or spaces.</p></li></ul>
+<p><strong>Across both rounds, 1 of 48 attempts passed</strong>: one of Bonsai's three. A typical miss was a few records short (55 or 50 instead of 56), or a duplicate left in. There is no partial credit: the list is right or it isn't.</p>
+<p>Next hardest was writing reusable recipes from scratch:</p>
+<ul><li><p>a recipe with its own scripted quality check passed 2 of 48;</p></li><li><p>turning a one-off job into a recipe that runs again on new data passed 4 of 48;</p></li><li><p>a recipe that fans out one run per item in a list passed 4 of 48.</p></li></ul>
+<p>The easiest task was the opposite skill, recognizing that a suitable recipe already exists and using it instead of writing a new one: 46 of 48.</p>
+<h3>Productivity work is nearly solved, and complex work separates the models</h3>
+<p>Every model from Qwen 3.5 4B up passed 31 to 36 of 39 productivity attempts, so that group barely separates them anymore. The same models ranged from 11 to 22 of 27 on complex work. When choosing between capable small models, that's where to look.</p>
+<h3>Small models fail by finishing wrong or looping, not by being slow</h3>
+<p>We sorted all 1,013 failed attempts by how they ended:</p>
+<table><thead><tr><th>How it ended</th><th>Attempts</th><th>Share</th></tr></thead><tbody><tr><td>Handed in work and said it was done, but kept failing the check after repeated feedback</td><td>390</td><td>38%</td></tr><tr><td>Got stuck in a loop: repeated an action or a failing edit until automatic recovery gave up, or kept rewriting or re-saving a file without improving it</td><td>442</td><td>44%</td></tr><tr><td>Went quiet and stopped making progress</td><td>147</td><td>15%</td></tr><tr><td>Stopped by the time limit</td><td>34</td><td>3%</td></tr></tbody></table>
+<p>Most time-limit stops came from models running partly on the CPU (Granite 4.2 8B and Bonsai) or from the smallest models. For a product, this points away from faster hardware. The thing to improve is catching confident wrong answers and breaking repetition loops, which is why Gezel checks work against concrete criteria instead of taking a model's word that it's done.</p>
+<h3>Passing isn't the same as good</h3>
+<p>The reviewer couldn't see which attempts passed, yet it rated passing deliverables 5.1 on average and failing ones 3.7, so the checks and the reviewer agree on direction. But models with nearly the same pass count differ in quality. Gemma 4 12B passed 98 attempts and averaged 4.8, Spark passed 97 and averaged 5.7, and Bonsai passed 99 and averaged 6.3. The checks test whether the work is correct and complete. The reviewer also weighs how clear and polished it is.</p>
+<h3>Power settings change the speeds</h3>
+<p>Laptops throttle in ways that are easy to miss:</p>
+<ul><li><p><strong>Standby.</strong> With the screen off, Windows Modern Standby cut the GPU to about a tenth of its speed. We threw away every result measured that way and reran it with the laptop held awake.</p></li><li><p><strong>Power mode.</strong> Qwen 3.5 9B generated 43 tokens per second with the GPU limited to 45 W and 58 tokens per second at about 77 W.</p></li><li><p><strong>Battery.</strong> Nemotron dropped from about 106 tokens per second to about 60 during a stretch on battery.</p></li></ul>
+<p>The checks are designed so that speed doesn't decide a pass, but a throttled GPU makes long tasks much slower to finish. If you run local models on a laptop, plug it in, use a performance power mode, and keep it from sleeping.</p>
+<h2>If you're choosing a model for a 12 GB laptop</h2>
+<ul><li><p><strong>Best all-rounder:</strong> Ornith 1.5 9B.</p></li><li><p><strong>Fast and capable:</strong> Spark-X2.6 4B. Gemma 4 E4B is the proven alternative, with the best productivity score (36 of 39) and 125 tokens per second even at 45 W.</p></li><li><p><strong>Best quality if you can wait:</strong> Ternary Bonsai 2.5 27B. On a 12 GB card, a typical attempt takes about three times as long as Spark's (because of spillover onto CPU).</p></li><li><p><strong>Prefer a model that fits entirely on the GPU</strong> over a larger one that doesn't.</p></li><li><p><strong>Skip models of about 1 billion parameters</strong> for anything beyond simple chat, and expect those of 2 to 3 billion to fail more often than they succeed.</p></li></ul>
+<h2>Caveats</h2>
+<ul><li><p><strong>Three attempts per task</strong> is enough to rank groups of models, not to separate models a few passes apart.</p></li><li><p><strong>The two rounds ran on different software</strong>, as explained above.</p></li><li><p><strong>One laptop and one GPU size.</strong> On a card with more memory, Bonsai and Granite 4.2 8B could run entirely on the GPU, and their results would likely change.</p></li><li><p><strong>This measures models inside Gezel</strong>, with its tools, crews and checks, not the models' raw ability in isolation.</p></li><li><p><strong>One AI model did all the reviewing.</strong> Treat the reviews as a second opinion, not ground truth. The smallest models produced few deliverables to review (MiniCPM5 1B only 16), so their review means rest on little.</p></li><li><p><strong>Seven attempts were excluded for infrastructure problems</strong> and count as neither passes nor failures: four early daemon crashes and three unavailable sandboxes.</p></li></ul>
+<h2>What's next</h2>
+<ol><li><p><strong>Fit Bonsai entirely on the GPU.</strong> The options are a context below the 64K minimum, an 8-bit KV cache, leaving out its vision projector, turning off its built-in drafting, and a planner change that counts memory differently for models built like Bonsai. We'll check what each would cost and whether a 27B model can run entirely on a 12 GB card.</p></li></ol>
+<h2>The data</h2>
+<p>Every attempt is published with its outcome, review, speeds and memory, and a hash of each piece of evidence:</p>
+<ul><li><p>November round: <a href="https://gezel.com/docs/model-scorecard/?round=2026-11-27-windows-spark-bonsai-native-0-1-63">https://gezel.com/docs/model-scorecard/?round=2026-11-27-windows-spark-bonsai-native-0-1-63</a></p></li><li><p>Spark-X2.6 and Ternary Bonsai round: <a href="https://gezel.com/docs/model-scorecard/?round=2026-11-27-windows-spark-bonsai-native-0-1-63">https://gezel.com/docs/model-scorecard/?round=2026-11-27-windows-spark-bonsai-native-0-1-63</a></p></li></ul>
+<!-- /squisq:content -->
+                </div>
+            </div>
+
+            <footer class="wrap wrap--prose post-end">
+                <p class="post-end-note">Thanks for reading. More notes from the workshop are on the blog.</p>
+                <a class="btn btn--ghost" href="/blog/">&larr; All posts</a>
+            </footer>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-grid">
+            <div class="footer-brand">
+                <img src="/assets/bendyline-wordmark.webp" alt="Bendyline" width="480" height="323" loading="lazy">
+                <p>Honest software. Hopefully it makes the world a little better.</p>
+            </div>
+            <nav aria-labelledby="footer-products">
+                <h2 id="footer-products">Products</h2>
+                <ul>
+                    <li><a href="https://gezel.com">Gezel</a></li>
+                    <li><a href="https://gezel.com/docs/npm-packages/">Gezel Platform</a></li>
+                    <li><a href="https://docblocks.com">DocBlocks</a></li>
+                    <li><a href="https://qualla.com">Qualla</a></li>
+                </ul>
+            </nav>
+            <nav aria-labelledby="footer-open-source">
+                <h2 id="footer-open-source">Open source</h2>
+                <ul>
+                    <li><a href="https://squigglysquare.com">Squiggly Square</a></li>
+                    <li><a href="https://molen.dev">Molen</a></li>
+                    <li><a href="/gezk/">gezk format</a></li>
+                    <li><a href="https://github.com/bendyline">GitHub</a></li>
+                </ul>
+            </nav>
+            <nav aria-labelledby="footer-company">
+                <h2 id="footer-company">Company</h2>
+                <ul>
+                    <li><a href="/blog/">Blog</a></li>
+                    <li><a href="/support/">Support</a></li>
+                    <li><a href="/privacy/">Privacy</a></li>
+                    <li><a href="/terms/">Terms</a></li>
+                    <li><a href="https://www.youtube.com/@bendyline">YouTube</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="wrap footer-base">
+            <span>&copy; 2026 Bendyline LLC</span>
+            <a href="mailto:support@bendyline.com">support@bendyline.com</a>
+        </div>
+    </footer>
+
+    <script>
+        // Fill the dateline and reading time from the same catalog entry the blog
+        // list reads, so the two always agree. The dateline uses the catalog's
+        // firstPublishedDate; without JavaScript, or until the catalog loads, the
+        // post's `date` frontmatter shows instead.
+        (function () {
+            const time = document.querySelector("[data-post-date]");
+            const reading = document.querySelector("[data-post-reading]");
+
+            // Formats like the blog list ("October 28, 2026"): a bare date is a
+            // calendar day; a timestamp is shown in the reader's time zone.
+            function showDate(value) {
+                const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+                const date = day ? new Date(Date.UTC(+day[1], +day[2] - 1, +day[3])) : new Date(value);
+                if (!time || Number.isNaN(date.getTime())) return;
+                time.dateTime = value;
+                time.textContent = date.toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                    timeZone: day ? "UTC" : undefined,
+                });
+                time.hidden = false;
+            }
+
+            if (time) {
+                const written = time.textContent.trim();
+                time.hidden = !written;
+                if (written) showDate(written);
+            }
+
+            const catalogUrl = new URL("/posts/catalog.json", location.href);
+            fetch(catalogUrl)
+                .then((response) => (response.ok ? response.json() : null))
+                .then((catalog) => {
+                    const entry = ((catalog && catalog.documents) || []).find(
+                        (item) => new URL(item.path, catalogUrl).pathname === location.pathname,
+                    );
+                    if (!entry) return;
+                    if (entry.firstPublishedDate) showDate(entry.firstPublishedDate);
+                    if (reading && entry.wordCount) {
+                        reading.textContent = `${Math.max(1, Math.round(entry.wordCount / 225))} min read`;
+                    }
+                })
+                .catch(() => {});
+        })();
+    </script>
+</body>
+</html>
