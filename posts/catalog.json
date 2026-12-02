@@ -475,7 +475,7 @@
       "format": "html",
       "title": "Sixteen small AI models, one 12 GB laptop: what actually gets work done",
       "firstPublishedDate": "2026-12-02T00:56:17Z",
-      "lastModifiedDate": "2026-12-02T19:09:59Z",
+      "lastModifiedDate": "2026-12-02T21:25:52Z",
       "outline": [
         {
           "level": 1,
@@ -554,9 +554,9 @@
           "title": "The data"
         }
       ],
-      "wordCount": 2726,
+      "wordCount": 2730,
       "excerpt": "Two rounds, 2,064 attempts and about 381 hours of AI work, all on one Windows gaming laptop.",
-      "contentHash": "f3b268e2a9ca239dd8fee27d1411d45284e730f5ef7d693d3d34941e01a96141"
+      "contentHash": "38290879ec6d0669648aaa277a2496d416ab2a5bba84b3bfb9bc3a4f2021e6d5"
     }
   ]
 }

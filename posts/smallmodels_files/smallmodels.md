@@ -9,7 +9,7 @@ squisq-html-output: static
 
 *Two rounds, 2,064 attempts and about 381 hours of AI work, all on one Windows gaming laptop.*
 
-The small model space – targeting high-end phones, GPU-less PCs and lower-RAM Macs – is filled with a lot of innovative models (e.g., LFM, Spark) as well as some mixes of existing models (e.g, Ornith based on Qwen 3.5). We wanted to know which small AI models can do real work in Gezel on an ordinary laptop. Answering questions in chat isn't enough: the test was whether a model can take a request, use its tools, and hand back something that passes a check. So we ran sixteen models through the same 43 tasks, three times each, one attempt at a time, and checked every result.
+The small model space – targeting high-end phones, GPU-less PCs and lower-RAM Macs – is filled with a lot of innovative models (e.g., LFM, Spark) as well as some mixes of existing models (e.g., Ornith based on Qwen 3.5). We wanted to know which small AI models can do real work in Gezel on an ordinary laptop. Answering questions in chat isn't enough: the test was whether a model can take a request, use its tools, and hand back something that passes a check. So we ran sixteen models through the same 43 tasks, three times each, one attempt at a time, and checked every result.
 
 The short version:
 
@@ -133,7 +133,7 @@ Next hardest was writing reusable recipes from scratch:
 - turning a one-off job into a recipe that runs again on new data passed 4 of 48;
 - a recipe that fans out one run per item in a list passed 4 of 48.
 
-The easiest task was the opposite skill, recognizing that a suitable recipe already exists and using it instead of writing a new one: 46 of 48.
+The easiest task was the opposite skill: recognizing that a suitable recipe already exists and using it instead of writing a new one. It passed 46 of 48 attempts.
 
 ### Productivity work is nearly solved, and complex work separates the models
 
@@ -180,7 +180,7 @@ The checks are designed so that speed doesn't decide a pass, but a throttled GPU
 - **The two rounds ran on different software**, as explained above.
 - **One laptop and one GPU size.** On a card with more memory, Bonsai and Granite 4.2 8B could run entirely on the GPU, and their results would likely change.
 - **This measures models inside Gezel**, with its tools, crews and checks, not the models' raw ability in isolation.
-- **One AI model did all the reviewing.** Treat the reviews as a second opinion, not ground truth. The smallest models produced few deliverables to review (MiniCPM5 1B only 16), so their review means rest on little.
+- **One AI model did all the reviewing.** Treat the reviews as a second opinion, not ground truth. The smallest models produced few deliverables to review (MiniCPM5 1B only 16), so their review means rest on little evidence.
 - **Seven attempts were excluded for infrastructure problems** and count as neither passes nor failures: four early daemon crashes and three unavailable sandboxes.
 
 ## What's next
@@ -191,5 +191,5 @@ The checks are designed so that speed doesn't decide a pass, but a throttled GPU
 
 Every attempt is published with its outcome, review, speeds and memory, and a hash of each piece of evidence:
 
-- November round: [https://gezel.com/docs/model-scorecard/?round=2026-11-27-windows-spark-bonsai-native-0-1-63](https://gezel.com/docs/model-scorecard/?round=2026-11-27-windows-spark-bonsai-native-0-1-63)
+- November round: [https://gezel.com/docs/model-scorecard/?date=2026-11-11](https://gezel.com/docs/model-scorecard/?date=2026-11-11)
 - Spark-X2.6 and Ternary Bonsai round: [https://gezel.com/docs/model-scorecard/?round=2026-11-27-windows-spark-bonsai-native-0-1-63](https://gezel.com/docs/model-scorecard/?round=2026-11-27-windows-spark-bonsai-native-0-1-63)
