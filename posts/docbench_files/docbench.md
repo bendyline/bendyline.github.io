@@ -13,6 +13,7 @@ YouTube version:
 
 DocBlocks recently added support for using local models to provide AI features for document tasks. You can select a model, it downloads, and you get basic features like document review and content editing.
 
+
 <video src="screen-20261112-145823-edited.mp4" controls width="480"></video>
 
 Pretty quickly, we ran into an obvious usability problem: how are users supposed to know which models to use, especially amongst a choice of a lot of models? Though we have some good measurements from Gezel's overall scorecard, we set out to measure and create a focused synthetic benchmark of model usability for documents. 
@@ -26,6 +27,7 @@ So towards that end, we scored 24 local models, from 0.8B to 35B parameters, on 
 Putting the headlines before the details: 
 
 - Qwen 3.8 27B Q4 leads at 81 of 100, Gemma 4 12B is statistically level with it at 79, and the best models at 4B and under reach about 71.
+- Added November 30: Inkling 2 Mini scores 80, level with Qwen 3.8 27B, and has the best review score of any local model so far.
 - Review separates models most: large models find real problems, while 1–2B models pad their reviews with trivial or wrong suggestions.
 - For comparison, modern cloud models score between 87 and 91, at least 6 points higher than the highest local model tested. Even historical cloud models (e.g., Claude Sonnet 4.6) have performed better.
 - Although this rubric seemed to do a pretty good job of separating out lower-end models on real world tasks, I suspect if we had even harder editing and writing challenges, you'd see cloud models pull ahead farther. In other words, I believe cloud models probably topped out the difficulty of these challenges, but would be more differentiated on tougher challenges (reviewing a scientific paper, for example.)
@@ -99,6 +101,23 @@ A few results stand out:
 - **A 2-bit 27B nearly matches its 4-bit build.** Qwen 3.8 27B at Q2 scores 79 in 9.8 GB, level with Gemma 4 12B and ahead of every other model that size.
 - **Bigger is not always better.** The 35B mixture-of-experts model and GPT-OSS 20B (an older model) both trail the dense 12B Gemma, mostly on review.
 - **Zeros mean the output was unusable.** LFM2.5's slide and narration answers ran past their length limits every time, so DocBlocks could show nothing.
+
+## New models (November 30)
+
+We measured two more models in a second round: Inkling 2 Mini and Spark-X2.6 4B. This round ran docbench 0.3.0 on a Mac with an Apple M5 Max. The only change in 0.3.0 is how quizzes and flashcards are built and scored: they now cover the document section by section.
+
+To check that the new scores line up with the table above, we ran Qwen 3.8 27B Q4 and Gemma 4 E4B again. Qwen scored 81.0 against 80.7 before. Gemma 4 E4B scored 75.0 against 72.6, with ranges that overlap; most of its gain was in diagrams and illustrations.
+
+| Model | Download | Docbench (95% range) | Earlier round | Review | Writing | Diagrams | Slides | Study | Narration |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen 3.8 27B Q4 | 16.5 GB | **81.0** (79–83) | 80.7 | 70 | 88 | 85 | 88 | 77 | 87 |
+| Inkling 2 Mini (26B-A3B) | 17.6 GB | **79.8** (78–82) | -- | 75 | 90 | 68 | 86 | 79 | 89 |
+| Gemma 4 E4B | 4.2 GB | **75.0** (73–77) | 72.6 | 56 | 86 | 80 | 86 | 71 | 86 |
+| Spark-X2.6 4B | 3.5 GB | **64.6** (62–67) | -- | 31 | 84 | 66 | 82 | 70 | 82 |
+
+- **Inkling 2 Mini is level with Qwen 3.8 27B** at about the same download size. It is a mixture-of-experts model that uses about 3B of its 26B parameters at a time. Its review score of 75 is the highest of any local model we have measured.
+- **Inkling's diagram score is lower than it should be, and that is our bug.** All five of its image briefs came back empty: Gezel let the model's hidden reasoning use up the space set aside for the brief. Scored like the other models' briefs, Inkling would land around 83.
+- **Spark-X2.6 4B scores 65,** below Qwen 3.5 4B (71) and about level with Gemma 4 E2B (64). Review is where it falls behind: it adds fields to its review suggestions that DocBlocks doesn't accept, so DocBlocks drops them. Some of its illustrations also loop until they hit the length limit.
 
 ## Review differences
 
@@ -177,7 +196,7 @@ The guidance is still simple: pick the highest band your machine can hold. DocBl
 
 As a rough guide by download size:
 
-- **Lots of GPU or unified memory:** Qwen 3.8 27B at Q4 (16.5 GB), the top score.
+- **Lots of GPU or unified memory:** Qwen 3.8 27B at Q4 (16.5 GB), the top score, or Inkling 2 Mini (17.6 GB), level with it.
 - **About half that:** Qwen 3.8 27B at Q2 (9.8 GB) or Gemma 4 12B (6.7 GB), both in the top band.
 - **A typical laptop:** Gemma 4 E4B (4.2 GB, 73) or Qwen 3.5 4B (2.8 GB, 71).
 - **Phones and small machines:** Gemma 4 E2B (2.6 GB, 64). Below 2B, writing help is still usable, but reviews are mostly noise.
@@ -222,7 +241,7 @@ Family scores moved by up to 16 points between the two sets, because each family
 
 ### What these numbers do not tell you:
 
-- **Other setups.** Every model ran on one machine (an NVIDIA RTX Spark N1X with 23 GB of memory available), on llama.cpp, with a 32K context. Other engines and quantizations will score differently.
+- **Other setups.** Every model in the main table ran on one machine (an NVIDIA RTX Spark N1X with 23 GB of memory available), on llama.cpp, with a 32K context; the November 30 round used the same setup on an Apple M5 Max. Other engines and quantizations will score differently.
 - **Speed.** It is not scored. On the test machine, the full benchmark took 7 minutes for Gemma 4 E2B and 4.4 hours for the 35B mixture-of-experts model.
 - **Anything outside English documents.** All test documents are in English.
 - **Certainty from an AI judge.** The judge passed its checks, but it is still a model, and it was weakest on list-like answers.

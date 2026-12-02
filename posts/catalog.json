@@ -137,7 +137,7 @@
       "format": "html",
       "title": "Docbench: how small local models handle document work",
       "firstPublishedDate": "2026-11-12T22:10:17Z",
-      "lastModifiedDate": "2026-11-13T22:58:42Z",
+      "lastModifiedDate": "2026-12-02T19:06:48Z",
       "outline": [
         {
           "level": 1,
@@ -150,6 +150,10 @@
         {
           "level": 2,
           "title": "The results"
+        },
+        {
+          "level": 2,
+          "title": "New models (November 30)"
         },
         {
           "level": 2,
@@ -176,9 +180,9 @@
           "title": "What these numbers do not tell you:"
         }
       ],
-      "wordCount": 3223,
+      "wordCount": 3621,
       "excerpt": "YouTube version:",
-      "contentHash": "f745f1b2bf00a5c3b37388a90a0d6a433d24d9e870090bb16bb42c659a238cc3"
+      "contentHash": "b656d0b7f721a1b47456bff5796367149a8a4443fd9ac618c5cedb50b0110bef"
     },
     {
       "path": "howdocblocksusesgezelasanapi.html",
