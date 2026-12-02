@@ -9,7 +9,7 @@ squisq-html-output: static
 
 *Two rounds, 2,064 attempts and about 381 hours of AI work, all on one Windows gaming laptop.*
 
-We wanted to know which small AI models can do real work in Gezel on an ordinary laptop. Answering questions isn't enough: the test was whether a model can take a request, use its tools, and hand back something that passes a check. So we ran sixteen models through the same 43 tasks, three times each, one attempt at a time, and checked every result.
+The small model space – targeting high-end phones, GPU-less PCs and lower-RAM Macs – is filled with a lot of innovative models (e.g., LFM, Spark) as well as some mixes of existing models (e.g, Ornith based on Qwen 3.5). We wanted to know which small AI models can do real work in Gezel on an ordinary laptop. Answering questions in chat isn't enough: the test was whether a model can take a request, use its tools, and hand back something that passes a check. So we ran sixteen models through the same 43 tasks, three times each, one attempt at a time, and checked every result.
 
 The short version:
 
@@ -21,6 +21,7 @@ The short version:
 - **When small models fail, they usually hand in wrong work and say they're done, or get stuck repeating themselves.** They seldom fail by being too slow.
 
 One asterisk applies to the comparisons below, and we explain it before the results.
+
 
 ## How we tested
 
@@ -35,7 +36,7 @@ One asterisk applies to the comparisons below, and we explain it before the resu
 | Developer | 10 | Fix bugs, review code and a large pull request, review an API contract and security, refactor a module, fix a bug test-first |
 | Complex work | 9 | Multi-step "craftbook" recipes: find the right recipe, change a task midway, run invoices, and write new reusable recipes |
 
-**Passing** means the actual output passed automated checks. For example, the data-cleaning task needs exactly 56 deduplicated customer records in the right shape. When work fails a check, the gezels hear what's wrong the way they would from a person, and get up to four deliveries in all to get it right.
+**Passing** means the actual output passed automated checks. For example, the data-cleaning task needs exactly 56 deduplicated customer records in the right shape. When work fails a check, the gezel agents hear what's wrong the way they would from a person, and get up to four deliveries in all to get it right.
 
 **Three attempts per task** gives each model 129 attempts.
 
@@ -56,9 +57,13 @@ The laptop, tasks, repetitions and reviewer were the same, but the second round 
 
 ## The results
 
-Sorted by attempts passed. Rows marked *Dec* ran on the newer software.
+There are two batches: the November batch of most models, and the December batch that included new models Ternary Bonsai 2.5 and Spark X2.6.
 
-| Model | Round | Core | Productivity | Developer | Complex work | **Passed** | Tokens/s | Review |
+![pasted fc87eb7d ca72 40a0 8738 c398d62116bf](pasted-fc87eb7d-ca72-40a0-8738-c398d62116bf.png)
+
+<img alt="pasted 9fc1a8d6 4862 44d6 8d26 8abad1443501" src="pasted-9fc1a8d6-4862-44d6-8d26-8abad1443501.png" width="659" height="572">
+
+| <br><br><br>Model | Round | Core | Productivity | Developer | Complex work | **Passed** | Tokens/s | Review |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Ornith 1.5 9B | Nov | 26/33 | 32/39 | 26/30 | 22/27 | **106/129** | 62 | 5.9 |
 | Ternary Bonsai 2.5 27B (2-bit, partly on CPU) | Dec | 31/33 | 31/39 | 18/30 | 19/27 | **99/129** | 15 | 6.3 |
@@ -79,7 +84,7 @@ Sorted by attempts passed. Rows marked *Dec* ran on the newer software.
 
 All models are 4-bit builds except Bonsai. *Tokens/s* is the median speed of generating text, taken from the engine's own timings. *Review* is the mean of the reviewer's scores, pooled across tasks.
 
-\*The three Gemma models ran with the laptop's GPU limited to 45 W, and the other models at about 77 W, so the Gemma speeds are understated. See "Power settings change the speeds" below.
+- The three Gemma models ran with the laptop's GPU limited to 45 W, and the other models at about 77 W, so the Gemma speeds are understated. See "Power settings change the speeds" below.
 
 With three attempts per task, a few passes either way is noise. Treat Bonsai, Gemma 4 12B, Qwen 3.5 9B and Spark (97 to 99) as a tie. Ornith's lead of seven or more passes is more meaningful, but still not decisive.
 
@@ -91,7 +96,7 @@ Ornith passed 106 of 129 attempts, and it was the only model within five passes 
 
 ### Spark-X2.6 4B plays above its size
 
-Spark passed 97 attempts, as many as Qwen 3.5 9B, and more than Qwen 3.5 4B (84) or Gemma 4 E4B (92). It did that at 86 tokens per second while using about 9 GB of the card's 12. Complex work is where small models usually collapse, and Spark passed 17 of 27 there, more than any November model except Ornith. The asterisk applies, and the Gemma rerun will show how much of this is the newer software. Even so, it's the strongest result per parameter in the set.
+Spark passed 97 attempts, as many as Qwen 3.5 9B, and more than Qwen 3.5 4B (84) or Gemma 4 E4B (92). It did that at 86 tokens per second while using about 9 GB of the card's 12. Complex work is where small models usually collapse, and Spark passed 17 of 27 there, more than any November model except Ornith. The asterisk of being a later run applies. Even so, it's the strongest result per parameter in the set.
 
 ### A 27B model squeezed to two bits holds up, even half on the CPU
 
