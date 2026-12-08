@@ -26,7 +26,7 @@ So towards that end, we scored 24 local models, from 0.8B to 35B parameters, on 
 
 Putting the headlines before the details: 
 
-- Qwen 3.8 27B Q4 leads at 81 of 100, Gemma 4 12B is statistically level with it at 79, and the best models at 4B and under reach about 71.
+- Qwen 3.8 27B Q4 leads at 81 of 100, Gemma 4 12B is statistically level with it at 79, and the best models at 4B and under reach about 71. (note: Update in December tests: Inkling 2 Mini leads at 85, followed by Qwen 3.8 Flash Next, and then Qwen 3.8 27B at 83)
 - Added November 30: Inkling 2 Mini scores 80, level with Qwen 3.8 27B, and has the best review score of any local model so far.
 - Added December 7: in a docbench 0.5.0 round, Inkling 2 Mini scores 85, the top local model in that round, after we fixed a Gezel bug that cut off its short answers. Claude Sonnet 5.5 scores 88 in the same round.
 - Review separates models most: large models find real problems, while 1–2B models pad their reviews with trivial or wrong suggestions.
@@ -126,16 +126,16 @@ We ran a third round on the same Mac, with docbench 0.5.0. Version 0.5.0 adds Do
 
 Three models are new to docbench: Qwen 3.8 Flash Next, Qwen4 35B-A3B and MiniCPM5 15B-A2.5B. We also ran Inkling 2 Mini, Spark-X2.6 4B, Qwen 3.8 27B Q4 and Gemma 4 E4B again, and Claude Sonnet 5.5 as a cloud reference.
 
-| Model | Download | Docbench (95% range) | Earlier round | Review | Writing | Diagrams | Slides | Study | Narration |
+| Model | Download | Docbench | Earlier round | Review | Writing | Diagrams | Slides | Study | Narration |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Claude Sonnet 5.5 | -- | 88.0 (87–89) | 87.1 | 85 | 90 | 90 | 90 | 84 | 92 |
-| Inkling 2 Mini (26B-A3B) | 17.6 GB | **85.0** (84–86) | 79.8 | 78 | 90 | 89 | 88 | 78 | 93 |
-| Qwen 3.8 Flash Next (180B-A6B) | 93.7 GB | **83.1** (81–85) | -- | 73 | 91 | 88 | 88 | 76 | 90 |
-| Qwen 3.8 27B Q4 | 16.5 GB | **82.0** (81–83) | 81.0 | 71 | 88 | 87 | 89 | 76 | 92 |
-| Qwen4 35B-A3B | 32.9 GB | **80.1** (77–83) | -- | 63 | 88 | 87 | 86 | 78 | 93 |
-| Gemma 4 E4B | 4.2 GB | **75.7** (74–77) | 75.0 | 56 | 86 | 83 | 86 | 72 | 88 |
-| MiniCPM5 15B-A2.5B | 9.1 GB | **75.3** (73–77) | -- | 56 | 87 | 75 | 81 | 78 | 93 |
-| Spark-X2.6 4B | 3.5 GB | **66.4** (64–68) | 64.6 | 31 | 84 | 73 | 81 | 71 | 87 |
+| Claude Sonnet 5.5 | -- | 88.0 | 87.1 | 85 | 90 | 90 | 90 | 84 | 92 |
+| Inkling 2 Mini (26B-A3B) | 17.6 GB | **85.0** | 79.8 | 78 | 90 | 89 | 88 | 78 | 93 |
+| Qwen 3.8 Flash Next (180B-A6B) | 93.7 GB | **83.1** | -- | 73 | 91 | 88 | 88 | 76 | 90 |
+| Qwen 3.8 27B Q4 | 16.5 GB | **82.0** | 81.0 | 71 | 88 | 87 | 89 | 76 | 92 |
+| Qwen4 35B-A3B | 32.9 GB | **80.1** | -- | 63 | 88 | 87 | 86 | 78 | 93 |
+| Gemma 4 E4B | 4.2 GB | **75.7** | 75.0 | 56 | 86 | 83 | 86 | 72 | 88 |
+| MiniCPM5 15B-A2.5B | 9.1 GB | **75.3** | -- | 56 | 87 | 75 | 81 | 78 | 93 |
+| Spark-X2.6 4B | 3.5 GB | **66.4** | 64.6 | 31 | 84 | 73 | 81 | 71 | 87 |
 
 - **Inkling 2 Mini is the top local model in this round.** At 85 it is ahead of Qwen 3.8 27B (82), and their ranges do not overlap. Its November 30 score was held down by a bug in Gezel, described below.
 - **Qwen 3.8 Flash Next does no better than Inkling at five times the download.** It is a 180B mixture-of-experts model with a 93.7 GB download, and it scores 83, level with Inkling.

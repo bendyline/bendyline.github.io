@@ -137,7 +137,7 @@
       "format": "html",
       "title": "Docbench: how small local models handle document work",
       "firstPublishedDate": "2026-11-12T22:10:17Z",
-      "lastModifiedDate": "2026-12-02T19:06:48Z",
+      "lastModifiedDate": "2026-12-08T03:16:51Z",
       "outline": [
         {
           "level": 1,
@@ -154,6 +154,14 @@
         {
           "level": 2,
           "title": "New models (November 30)"
+        },
+        {
+          "level": 2,
+          "title": "New models (December 7)"
+        },
+        {
+          "level": 3,
+          "title": "What held Inkling back"
         },
         {
           "level": 2,
@@ -180,9 +188,9 @@
           "title": "What these numbers do not tell you:"
         }
       ],
-      "wordCount": 3621,
+      "wordCount": 4448,
       "excerpt": "YouTube version:",
-      "contentHash": "b656d0b7f721a1b47456bff5796367149a8a4443fd9ac618c5cedb50b0110bef"
+      "contentHash": "cd91ea2fe4e29b0fb7b7ca19b26e93d836879c79e21052b882251670ec47bdab"
     },
     {
       "path": "howdocblocksusesgezelasanapi.html",
@@ -308,119 +316,35 @@
           "title": "Local AI Task Strategies"
         },
         {
-          "level": 3,
-          "title": "Building a Couch: Lessons in AI Organizational Design"
-        },
-        {
-          "level": 3,
-          "title": "Local models are not as powerful as frontier, but have advantages"
-        },
-        {
-          "level": 3,
-          "title": "Local AI needs help to achieve its best"
-        },
-        {
           "level": 2,
           "title": "The Hypothesis: Highly Structured Tasks"
-        },
-        {
-          "level": 3,
-          "title": "Craftbooks structure knowledge work into rigorous phases"
-        },
-        {
-          "level": 3,
-          "title": "Distinct roles drive the workflow"
-        },
-        {
-          "level": 3,
-          "title": "Step gates keep models honest but add tradeoffs"
-        },
-        {
-          "level": 3,
-          "title": "Testing the stepwise crew design hypothesis"
         },
         {
           "level": 2,
           "title": "What we compared"
         },
         {
-          "level": 3,
-          "title": "Strategies differ in task division and testing location"
-        },
-        {
           "level": 2,
           "title": "Strategy Results"
-        },
-        {
-          "level": 3,
-          "title": "Goal-only strategy outperforms step-by-step on small models"
-        },
-        {
-          "level": 3,
-          "title": "Goal-only beats step-by-step on speed and code"
-        },
-        {
-          "level": 3,
-          "title": "Four reasons less structure helps small models"
         },
         {
           "level": 2,
           "title": "Moving to a new strategy for Gezel"
         },
         {
-          "level": 3,
-          "title": "Gezel shifts to contract evaluation"
-        },
-        {
-          "level": 3,
-          "title": "Review phases refine outcomes"
-        },
-        {
           "level": 2,
           "title": "Against raw harnesses"
         },
         {
-          "level": 3,
-          "title": "Goal contracts outperform bare harnesses"
-        },
-        {
-          "level": 3,
-          "title": "Gezel's default outperforms outside tools on task completion"
-        },
-        {
-          "level": 3,
-          "title": "Gezel kept paths; raw harnesses lost them"
-        },
-        {
           "level": 2,
           "title": "A frontier model: Claude Sonnet 5.5"
-        },
-        {
-          "level": 3,
-          "title": "A frontier model: Claude Sonnet 5.5"
-        },
-        {
-          "level": 3,
-          "title": "On a frontier model, strategy matters less than the contract"
-        },
-        {
-          "level": 3,
-          "title": "Contract gaps and cost gaps"
         },
         {
           "level": 2,
           "title": "Summary"
-        },
-        {
-          "level": 3,
-          "title": "Step-by-step is too fussy to get right"
-        },
-        {
-          "level": 3,
-          "title": "Contracts and craftbooks shape future model outcomes"
         }
       ],
-      "wordCount": 4747,
+      "wordCount": 4130,
       "excerpt": "https://youtu.be/q3xYowLhTY0",
       "contentHash": "8bdb9f8587d9979b14fd3220f813b6147d694868a917462e11476906e111ad51"
     },
