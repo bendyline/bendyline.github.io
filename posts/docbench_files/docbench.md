@@ -28,6 +28,7 @@ Putting the headlines before the details:
 
 - Qwen 3.8 27B Q4 leads at 81 of 100, Gemma 4 12B is statistically level with it at 79, and the best models at 4B and under reach about 71.
 - Added November 30: Inkling 2 Mini scores 80, level with Qwen 3.8 27B, and has the best review score of any local model so far.
+- Added December 7: in a docbench 0.5.0 round, Inkling 2 Mini scores 85, the top local model in that round, after we fixed a Gezel bug that cut off its short answers. Claude Sonnet 5.5 scores 88 in the same round.
 - Review separates models most: large models find real problems, while 1–2B models pad their reviews with trivial or wrong suggestions.
 - For comparison, modern cloud models score between 87 and 91, at least 6 points higher than the highest local model tested. Even historical cloud models (e.g., Claude Sonnet 4.6) have performed better.
 - Although this rubric seemed to do a pretty good job of separating out lower-end models on real world tasks, I suspect if we had even harder editing and writing challenges, you'd see cloud models pull ahead farther. In other words, I believe cloud models probably topped out the difficulty of these challenges, but would be more differentiated on tougher challenges (reviewing a scientific paper, for example.)
@@ -116,8 +117,42 @@ To check that the new scores line up with the table above, we ran Qwen 3.8 27B Q
 | Spark-X2.6 4B | 3.5 GB | **64.6** (62–67) | -- | 31 | 84 | 66 | 82 | 70 | 82 |
 
 - **Inkling 2 Mini is level with Qwen 3.8 27B** at about the same download size. It is a mixture-of-experts model that uses about 3B of its 26B parameters at a time. Its review score of 75 is the highest of any local model we have measured.
-- **Inkling's diagram score is lower than it should be, and that is our bug.** All five of its image briefs came back empty: Gezel let the model's hidden reasoning use up the space set aside for the brief. Scored like the other models' briefs, Inkling would land around 83.
+- **Inkling's diagram score is lower than it should be, and that is our bug.** All five of its image briefs came back empty: Gezel let the model's hidden reasoning use up the space set aside for the brief. Scored like the other models' briefs, Inkling would land around 83. We have since fixed this; see the December 7 round below.
 - **Spark-X2.6 4B scores 65,** below Qwen 3.5 4B (71) and about level with Gemma 4 E2B (64). Review is where it falls behind: it adds fields to its review suggestions that DocBlocks doesn't accept, so DocBlocks drops them. Some of its illustrations also loop until they hit the length limit.
+
+## New models (December 7)
+
+We ran a third round on the same Mac, with docbench 0.5.0. Version 0.5.0 adds DocBlocks' new chart feature: choosing which charts to make from a table, then writing their titles and captions, which the judge checks against the numbers DocBlocks computed. It also adds a short notes cleanup task to the narration family. Each model now answers 140 test cases (180 outputs).
+
+Three models are new to docbench: Qwen 3.8 Flash Next, Qwen4 35B-A3B and MiniCPM5 15B-A2.5B. We also ran Inkling 2 Mini, Spark-X2.6 4B, Qwen 3.8 27B Q4 and Gemma 4 E4B again, and Claude Sonnet 5.5 as a cloud reference.
+
+| Model | Download | Docbench (95% range) | Earlier round | Review | Writing | Diagrams | Slides | Study | Narration |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Claude Sonnet 5.5 | -- | 88.0 (87–89) | 87.1 | 85 | 90 | 90 | 90 | 84 | 92 |
+| Inkling 2 Mini (26B-A3B) | 17.6 GB | **85.0** (84–86) | 79.8 | 78 | 90 | 89 | 88 | 78 | 93 |
+| Qwen 3.8 Flash Next (180B-A6B) | 93.7 GB | **83.1** (81–85) | -- | 73 | 91 | 88 | 88 | 76 | 90 |
+| Qwen 3.8 27B Q4 | 16.5 GB | **82.0** (81–83) | 81.0 | 71 | 88 | 87 | 89 | 76 | 92 |
+| Qwen4 35B-A3B | 32.9 GB | **80.1** (77–83) | -- | 63 | 88 | 87 | 86 | 78 | 93 |
+| Gemma 4 E4B | 4.2 GB | **75.7** (74–77) | 75.0 | 56 | 86 | 83 | 86 | 72 | 88 |
+| MiniCPM5 15B-A2.5B | 9.1 GB | **75.3** (73–77) | -- | 56 | 87 | 75 | 81 | 78 | 93 |
+| Spark-X2.6 4B | 3.5 GB | **66.4** (64–68) | 64.6 | 31 | 84 | 73 | 81 | 71 | 87 |
+
+- **Inkling 2 Mini is the top local model in this round.** At 85 it is ahead of Qwen 3.8 27B (82), and their ranges do not overlap. Its November 30 score was held down by a bug in Gezel, described below.
+- **Qwen 3.8 Flash Next does no better than Inkling at five times the download.** It is a 180B mixture-of-experts model with a 93.7 GB download, and it scores 83, level with Inkling.
+- **Qwen4 35B-A3B scores 80,** with the weakest review of the larger models (63). Two of its four general reviews came back in a form DocBlocks could not read.
+- **MiniCPM5 15B-A2.5B scores 75, level with Gemma 4 E4B** at twice the download. It is among the best at study aids and narration, but its illustrations are weaker.
+- **The chart tasks barely separate models.** Every model picks good charts (97–99), and titles and captions score 78 to 85 for local models and 87 for Sonnet 5.5.
+- **Re-runs line up with the earlier rounds.** Qwen 3.8 27B scored 82.0 (81.0 on November 30), Gemma 4 E4B 75.7 (75.0) and Spark-X2.6 66.4 (64.6), each within its earlier range.
+
+The judge passed its checks again. Re-grading moved scores by 0.11 points on average, agreement with Claude Sonnet 5.5 as a second judge was 0.98, and it caught 63 of 66 damaged answers (95%).
+
+### What held Inkling back
+
+DocBlocks asks for no reasoning on everything except writing, and gives those requests small length limits: 400 tokens for an image brief, 108 for a slide outline. Inkling cannot turn its thinking off completely; its thinking setting is only a hint to the model. Gezel was counting Inkling's hidden thinking against DocBlocks' limit, so on short requests the thinking used up the limit before the answer started. That is why all five of its image briefs came back empty on November 30.
+
+We fixed this in Gezel. Inkling's thinking now gets its own budget outside the limit DocBlocks sets, and the answer still stops at that limit, so it gets no more room than any other model. We also found that Inkling thinks longer at its "none" setting than at "minimal", so Gezel now asks for "minimal". With both changes, its image briefs went from 0 to 80, its chart captions from 23 to 85, and all 180 of its answers were usable. Its scores for review, writing and study barely moved.
+
+Inkling still thinks before short answers, so it is slower: the full benchmark took 80 minutes, against 42 for Qwen 3.8 27B.
 
 ## Review differences
 
@@ -196,7 +231,7 @@ The guidance is still simple: pick the highest band your machine can hold. DocBl
 
 As a rough guide by download size:
 
-- **Lots of GPU or unified memory:** Qwen 3.8 27B at Q4 (16.5 GB), the top score, or Inkling 2 Mini (17.6 GB), level with it.
+- **Lots of GPU or unified memory:** Inkling 2 Mini (17.6 GB), the top local score in the December 7 round, or Qwen 3.8 27B at Q4 (16.5 GB). A much larger download did not score higher: Qwen 3.8 Flash Next (93.7 GB) is level with Inkling.
 - **About half that:** Qwen 3.8 27B at Q2 (9.8 GB) or Gemma 4 12B (6.7 GB), both in the top band.
 - **A typical laptop:** Gemma 4 E4B (4.2 GB, 73) or Qwen 3.5 4B (2.8 GB, 71).
 - **Phones and small machines:** Gemma 4 E2B (2.6 GB, 64). Below 2B, writing help is still usable, but reviews are mostly noise.
@@ -241,9 +276,9 @@ Family scores moved by up to 16 points between the two sets, because each family
 
 ### What these numbers do not tell you:
 
-- **Other setups.** Every model in the main table ran on one machine (an NVIDIA RTX Spark N1X with 23 GB of memory available), on llama.cpp, with a 32K context; the November 30 round used the same setup on an Apple M5 Max. Other engines and quantizations will score differently.
+- **Other setups.** Every model in the main table ran on one machine (an NVIDIA RTX Spark N1X with 23 GB of memory available), on llama.cpp, with a 32K context; the November 30 and December 7 rounds used the same setup on an Apple M5 Max. Other engines and quantizations will score differently.
 - **Speed.** It is not scored. On the test machine, the full benchmark took 7 minutes for Gemma 4 E2B and 4.4 hours for the 35B mixture-of-experts model.
 - **Anything outside English documents.** All test documents are in English.
 - **Certainty from an AI judge.** The judge passed its checks, but it is still a model, and it was weakest on list-like answers.
-- **Comparisons across versions.** Scores compare within one docbench version (0.2); a new version re-measures every model.
+- **Comparisons across versions.** Scores compare within one docbench version: 0.2 for the main table, 0.3.0 and 0.5.0 for the later rounds. A new version re-measures every model; we re-ran a few models in each later round to check that the scores line up.
 
