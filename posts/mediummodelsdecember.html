@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<!-- A Bendyline blog post. DocBlocks generates each posts/*.html page through
+     posts/_templates/post.html: edit that template or the post's Markdown,
+     not the generated page. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qwen4 and four more: bigger local models on a DGX Spark &middot; Bendyline</title>
+    <meta name="description" content="Notes from the Bendyline workshop: product news, deep dives, and what we're learning as we build.">
+    <link rel="icon" href="/assets/bendyline128.png">
+    <style data-squisq>
+  .squisq-feature {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5em;
+    align-items: center;
+    margin: 1.75em 0;
+  }
+  .squisq-feature--right { flex-direction: row-reverse; }
+  .squisq-feature__media {
+    flex: 0 0 42%;
+    min-width: 0;
+  }
+  .squisq-feature__media--empty { display: none; }
+  /* Default: image fills the media column. */
+  .squisq-feature__media img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+  }
+  /* "Sized" media: the image carried explicit width/height attrs (the
+     WYSIWYG editor wrote them after a resize). Honor the attribute
+     values and center the image inside the media column with padding. */
+  .squisq-feature__media--sized {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1em;
+    box-sizing: border-box;
+  }
+  /* Leave width and height untouched here -- the HTML attributes set
+     the intrinsic dimensions, and CSS overrides would silently discard
+     the author's sizing. max-width: 100% still keeps the image from
+     overflowing the column on narrow viewports; HTML5 derives the
+     aspect ratio from the width/height pair so the scale stays right. */
+  .squisq-feature__media--sized img {
+    max-width: 100%;
+    display: block;
+    border-radius: 6px;
+  }
+  .squisq-feature__body {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .squisq-feature__body > :first-child { margin-top: 0; }
+  .squisq-feature__body > :last-child { margin-bottom: 0; }
+  @media (max-width: 600px) {
+    .squisq-feature, .squisq-feature--right { flex-direction: column; }
+    .squisq-feature__media { flex-basis: auto; width: 100%; }
+  }
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/assets/post.css">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Qwen4 and four more: bigger local models on a DGX Spark">
+    <meta property="og:description" content="Notes from the Bendyline workshop: product news, deep dives, and what we're learning as we build.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Bendyline">
+    <meta property="og:image" content="https://bendyline.com/posts/mediummodelsdecember_files/og-image.png?v=174920a3">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Qwen4 and four more: bigger local models on a DGX Spark">
+    <meta name="twitter:description" content="Notes from the Bendyline workshop: product news, deep dives, and what we're learning as we build.">
+    <meta name="twitter:image" content="https://bendyline.com/posts/mediummodelsdecember_files/og-image.png?v=174920a3">
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="/"><img src="/assets/bendyline-wordmark.webp" alt="Bendyline home" width="480" height="323"></a>
+            <nav class="site-nav" aria-label="Main">
+                <a class="nav-section" href="/#products">Products</a>
+                <a class="nav-section" href="/#open-source">Open source</a>
+                <a href="/blog/">Blog</a>
+                <a href="/support/">Support</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <article class="post-article">
+            <div class="wrap wrap--prose">
+                <div class="post-intro">
+                    <a class="eyebrow post-eyebrow" href="/blog/">Blog</a>
+                    <p class="post-dateline">
+                        <time data-post-date></time>
+                        <span class="post-reading" data-post-reading></span>
+                    </p>
+                </div>
+
+                <div class="post-body" data-post-body>
+                    <!-- squisq:content -->
+<h1>Qwen4 and four more: bigger local models on a DGX Spark</h1>
+<p><em>Five models, 43 tasks, 645 attempts. Qwen4 35B-A3B kept pace with Qwen 3.8 27B, the most dependable model in the round, and finished in 9 hours instead of 23.</em></p>
+<p>Our <a href="https://bendyline.com/posts/smallmodels.html">last post</a> put sixteen small models through Gezel's tests on a 12 GB gaming laptop. This one goes the other way: larger models for machines with a lot of memory, all on an NVIDIA DGX Spark. Two of them are new to our tests, Qwen4 35B-A3B and MiniCPM5 15B-A2.5B. The other three are the strongest local models we had already measured.</p>
+<p>As before, the question is whether a model can do real work inside Gezel: take a request, use its tools, and hand back something that passes a check. Each model ran the same 43 tasks, three times each.</p>
+<p>The short version:</p>
+<ul><li><p><strong>Qwen 3.8 27B is still the most dependable.</strong> It passed 127 of 129 attempts, and one of its two misses was a single word short.</p></li><li><p><strong>Qwen4 35B-A3B can't be told apart from it on passes or on quality, and it finished all 129 attempts in 8.7 hours instead of 23.2.</strong> It is weaker at writing new craftbooks and at building games.</p></li><li><p><strong>Qwen 3.8 Flash Next did the best-looking work</strong> of the five, by a clear margin, but it finished less of it (116 of 129), and it took 43 hours.</p></li><li><p><strong>Inkling 2 Mini sits in the middle</strong> (122 of 129), and it runs faster than it did in November.</p></li><li><p><strong>MiniCPM5 15B-A2.5B is the fastest and lightest, and last</strong> (110 of 129).</p></li><li><p><strong>After the round, we found four bugs in our own grading.</strong> The numbers below are corrected, the raw numbers are beside them, and the order of the five models is the same either way.</p></li></ul>
+<h2>How we tested</h2>
+<p><strong>The machine:</strong> a DGX Spark, which pairs NVIDIA's GB10 chip with 128 GB of memory shared by the CPU and GPU, running Linux. Every model ran locally through llama.cpp v1.1.1 on CUDA inside Gezel, one attempt at a time. Only the reviews afterward used a cloud model. The round ran from December 4 to December 9.</p>
+<p><strong>The work:</strong> the same 43 tasks as the small-model round, in four groups: core (build games and sites, debug, clean data), productivity (constrained writing, research briefs, spreadsheets, slide decks), developer (fix bugs, review code, refactor) and complex work (multi-step craftbooks, Gezel's reusable recipes, including writing new ones). <a href="https://gezel.com/docs/how-we-test-models/">How we test models</a> has the full list.</p>
+<p><strong>Passing</strong> means the output passed automated checks, such as a test suite going green or a slide deck that was actually delivered. Three attempts per task gives each model 129 attempts, and 645 in all.</p>
+<p><strong>Reviews:</strong> Claude Sonnet 5.5 rated the deliverables of 19 of the 43 tasks from 0 to 10 on task-specific criteria. Reviews are advisory and never change a pass or a fail.</p>
+<p><strong>The models</strong> all ran with their catalog settings:</p>
+<table><thead><tr><th>Model</th><th>Kind</th><th>Download</th><th>Drafter</th><th>Context</th></tr></thead><tbody><tr><td>Qwen 3.8 27B (Q4)</td><td>Dense</td><td>16.5 GB</td><td>DFlash2</td><td>256K</td></tr><tr><td>Qwen4 35B-A3B (Q4)</td><td>Mixture of experts, about 3B active</td><td>32.9 GB</td><td>None</td><td>1M</td></tr><tr><td>Inkling 2 Mini 26B-A3B (NVFP4)</td><td>Mixture of experts, about 3B active</td><td>17.6 GB</td><td>DSpark</td><td>256K</td></tr><tr><td>Qwen 3.8 Flash Next 180B-A6B (4-bit)</td><td>Mixture of experts, about 6B active</td><td>93.7 GB</td><td>None</td><td>64K</td></tr><tr><td>MiniCPM5 15B-A2.5B (Q4)</td><td>Mixture of experts, about 2.5B active</td><td>9.1 GB</td><td>None</td><td>512K</td></tr></tbody></table>
+<p>Two terms in that table:</p>
+<ul><li><p>A <strong>mixture-of-experts</strong> model holds many specialist blocks but uses only a few for each word it writes. It needs the memory of its full size, but runs at roughly the speed of its active size.</p></li><li><p>A <strong>drafter</strong> is a small helper that guesses the next few words so the big model can check several at once, which speeds up writing. Qwen4 and Flash Next both have drafters published, but their catalog entries don't use them yet, so their speeds here are without one.</p></li></ul>
+<h2>The results</h2>
+<table><thead><tr><th></th><th>Qwen 3.8 27B</th><th>Qwen4 35B-A3B</th><th>Inkling 2 Mini</th><th>Flash Next</th><th>MiniCPM5</th></tr></thead><tbody><tr><td><strong>Passed (of 129)</strong></td><td><strong>127</strong></td><td><strong>124</strong></td><td><strong>122</strong></td><td><strong>116</strong></td><td><strong>110</strong></td></tr><tr><td>As first graded</td><td>111</td><td>108</td><td>104</td><td>101</td><td>92</td></tr><tr><td>Core (of 33)</td><td>33</td><td>33</td><td>31</td><td>33</td><td>27</td></tr><tr><td>Productivity (of 39)</td><td>38</td><td>39</td><td>39</td><td>33</td><td>31</td></tr><tr><td>Developer (of 30)</td><td>30</td><td>29</td><td>30</td><td>28</td><td>30</td></tr><tr><td>Complex work (of 27)</td><td>26</td><td>23</td><td>22</td><td>22</td><td>22</td></tr><tr><td>Review (0 to 10)</td><td>6.58</td><td>6.60</td><td>6.35</td><td><strong>7.18</strong></td><td>5.77</td></tr><tr><td>Writing speed (tokens/s)</td><td>37.1</td><td>52.1</td><td>52.5</td><td>29.3</td><td>84.4</td></tr><tr><td>All 129 attempts</td><td>23.2 h</td><td>8.7 h</td><td>15.4 h</td><td>43.0 h</td><td>11.8 h</td></tr></tbody></table>
+<p>With three attempts per task, a few passes either way can be noise. So we also compared each model with Qwen 3.8 27B task by task. The range in brackets is where the true difference likely falls (a 95% interval). "Yes" means the difference holds up even after allowing for making four comparisons at once.</p>
+<table><thead><tr><th>Compared with Qwen 3.8 27B</th><th>Pass rate</th><th>Real difference?</th><th>Review</th><th>Real difference?</th></tr></thead><tbody><tr><td>Qwen4 35B-A3B</td><td>−2.3 points (−7.8 to +2.3)</td><td>No</td><td>+0.02 (−0.21 to +0.24)</td><td>No</td></tr><tr><td>Inkling 2 Mini</td><td>−3.9 (−8.5 to 0.0)</td><td>No</td><td>−0.26 (−0.51 to −0.04)</td><td>Weak</td></tr><tr><td>Qwen 3.8 Flash Next</td><td>−8.5 (−15.5 to −2.3)</td><td>Likely</td><td>+0.59 (+0.35 to +0.84)</td><td>Yes</td></tr><tr><td>MiniCPM5 15B-A2.5B</td><td>−13.2 (−21.7 to −5.4)</td><td>Yes</td><td>−0.83 (−1.12 to −0.56)</td><td>Yes</td></tr></tbody></table>
+<h2>What we found</h2>
+<h3>Qwen 3.8 27B: still the one to beat</h3>
+<p>Qwen 3.8 27B missed two attempts out of 129. One was a retry loop while turning a job into a reusable recipe. The other was an outage notice of 139 words, against a floor of 140. It is the slowest model here apart from Flash Next, even with its drafter: 37 tokens per second, and 23.2 hours for the whole scorecard.</p>
+<h3>Qwen4 35B-A3B: just as good, in well under half the time</h3>
+<p>Qwen4 is Qwen's first open Qwen4 model, and the headline of this round. Its pass rate is 2.3 points below Qwen 3.8 27B's, a gap that could easily be zero, and its reviews are the same (6.60 against 6.58). It passed every productivity attempt.</p>
+<p>It finished all 129 attempts in 8.7 hours, against 23.2. Two things add up to that:</p>
+<ul><li><p><strong>It writes faster:</strong> 52 tokens per second against 37, without a drafter, and it reads prompts more than twice as fast.</p></li><li><p><strong>It reads much less:</strong> 7.1 million tokens over the whole scorecard, against 20.3 million.</p></li></ul>
+<p>The difference is largest on complex work, the long multi-step tasks: 3.9 hours against 15.7.</p>
+<p>Where it falls short:</p>
+<ul><li><p><strong>Writing new craftbooks.</strong> Four of its five misses were here. Twice it invented a <code>"fanout"</code> field instead of using the real way to declare per-item work, and Gezel quietly dropped the field instead of refusing it. That was our bug, and Gezel now refuses unknown fields. Twice more it stumbled on a recipe's scripted quality check.</p></li><li><p><strong>Games.</strong> Its tic-tac-toe, tank and pet shop builds were reviewed lower: 5.78 on average, against 6.44 for Qwen 3.8 27B.</p></li></ul>
+<p>Gezel runs it with a million-token context, and the whole machine's memory still peaked at 69 GB at most.</p>
+<h3>Qwen 3.8 Flash Next: the best work, but less of it, and slowly</h3>
+<p>Flash Next was reviewed highest on every task group, and it was the only model to score 7 or above on all three games. On developer work it beat Qwen 3.8 27B's reviews by 0.86.</p>
+<p>But it passed 8.5 points fewer, mostly in productivity (33 of 39) and in turning a one-off job into a recipe (0 of 3, two of them hurt by a bug on our side described below). It was also the slowest model by far: 29 tokens per second, and 43 hours for the scorecard, almost twice any other model. It writes 1.6 to 3 times as many tokens as the others, and with no drafter, every one of them costs time.</p>
+<p>Speed cost it directly, too. Two spreadsheet attempts hit the 60-minute limit while stuck at 5 of 6 checks, and in one security review a stop cut off a turn that was still working. Leaving those three out, which flatters Flash Next, its gap shrinks to 6.2 points.</p>
+<p>It is also a 93.7 GB download, and the machine's memory peaked at 77 GB in a typical attempt, so this is a model for 128 GB machines.</p>
+<h3>Inkling 2 Mini: in the middle, and faster than in November</h3>
+<p>Inkling passed 122 of 129, a gap that could still be noise, and was reviewed a little lower, mostly on developer work (0.60 lower, the same direction as in November). Five of its seven misses were in craftbook tasks, mostly writing new ones.</p>
+<p>It is noticeably faster than in our November round: 21% faster at writing and 43% faster at reading prompts, with its drafter accepting 76% of its guesses. That fits the speedups in llama.cpp v1.1.1.</p>
+<p>Inkling is also the top local model in our <a href="https://bendyline.com/posts/docbench.html">docbench</a> document-work tests, at 85 of 100. Document work and multi-step agent work are different skills, and this is a good example: the same model can lead one and sit mid-table in the other.</p>
+<h3>MiniCPM5 15B-A2.5B: fast and light, but last</h3>
+<p>MiniCPM5 was the fastest model on every measure: 84 tokens per second, and a median attempt of 1.8 minutes. It also used the least memory, about 33 GB for the whole machine in a typical attempt. And it is a 9.1 GB download.</p>
+<p>But it passed 110 of 129, clearly below the others, and was reviewed lowest. Three tasks beat it in every attempt:</p>
+<ul><li><p><strong>Writing code until a read-only test suite passes:</strong> it never got the tests to pass.</p></li><li><p><strong>The outage notice:</strong> 83 to 100 words, against a floor of 140.</p></li><li><p><strong>A recipe that fans out one run per item:</strong> it never declared the fan-out.</p></li></ul>
+<p>It also rambled until Gezel stopped it five times. No other model did that more than once.</p>
+<h2>Our grading bugs</h2>
+<p>As first graded, five craftbook tasks failed in every one of their 75 attempts across the five models. A task that no model ever passes is more likely a broken test than five broken models, so we investigated, and found four bugs in our test harness:</p>
+<table><thead><tr><th>What was wrong</th><th>Attempts regraded</th><th>Now pass</th></tr></thead><tbody><tr><td>On this machine, craftbooks with a contract run as "outcome" tasks that are judged on their result, but the grader still checked the recipe's intermediate steps</td><td>61</td><td>58</td></tr><tr><td>The test looked for the week plan's report in the wrong folder</td><td>15</td><td>15</td></tr><tr><td>The code review failed when a model didn't open a brief that only repeated the request</td><td>7</td><td>7</td></tr><tr><td>The grader counted the wrong run of a fan-out craftbook</td><td>3</td><td>3</td></tr></tbody></table>
+<p>We fixed each bug, then re-checked every failed attempt's saved files with the corrected checks. Nothing was rerun or re-reviewed, and an attempt counted as a pass only if nothing was left failing. 83 results changed from fail to pass. The checks that remain still demand the real deliverable: the delivered deck, code that passes its tests, a task that finished. The three regraded attempts that still fail are genuine failures.</p>
+<p>Two failures caused by bugs on our side still count, because they changed what ran rather than how it was graded. In one task, the test sent its feedback to the Meester, who started a second task that competed for the engine. And one of Flash Next's refactors stalled on a deadlock in how Gezel's crew members consult each other. Both are fixed for future rounds.</p>
+<h2>Against November</h2>
+<p>Qwen 3.8 27B and Inkling also ran in our November round on the DGX Spark. Their pass rates are the same or slightly better, and their reviews are unchanged. Qwen 3.8 27B's speed is unchanged, while Inkling writes 21% faster and reads prompts 43% faster. The engine, Gezel and the grading all changed between the rounds, so this is a description, not a controlled comparison.</p>
+<h2>If you're choosing a bigger local model</h2>
+<p>These are models for machines with a lot of memory, such as a DGX Spark, a Mac with 64 GB or more, or a PC with a large graphics card.</p>
+<ul><li><p><strong>Most dependable:</strong> Qwen 3.8 27B. It missed 2 of 129.</p></li><li><p><strong>Best balance:</strong> Qwen4 35B-A3B. It is level with Qwen 3.8 27B on passes and quality, and much faster. Check its work if you ask it to write new craftbooks.</p></li><li><p><strong>Best-looking work, if you have more memory and time:</strong> Qwen 3.8 Flash Next.</p></li><li><p><strong>For document work:</strong> Inkling 2 Mini, which leads <a href="https://bendyline.com/posts/docbench.html">docbench</a> and is a 17.6 GB download.</p></li><li><p><strong>For speed on a smaller budget:</strong> MiniCPM5 15B-A2.5B, but expect it to miss about one attempt in seven.</p></li></ul>
+<h2>Caveats</h2>
+<ul><li><p><strong>Three attempts per task</strong> is enough to separate groups of models, not models a few passes apart.</p></li><li><p><strong>One machine and one engine.</strong> Speeds on a Mac, or with MLX, will differ.</p></li><li><p><strong>This measures models inside Gezel</strong>, with its tools, crews and checks, not the models' raw ability in isolation.</p></li><li><p><strong>One AI model did all the reviewing</strong>, on 19 of the 43 tasks. Treat the reviews as a second opinion, not ground truth.</p></li><li><p><strong>The pass counts are corrected</strong> for our grading bugs, as described above. The raw counts are published beside them.</p></li><li><p><strong>Qwen4 and Flash Next ran without drafters</strong>, and Flash Next with the 64K context its catalog entry sets.</p></li><li><p><strong>A power outage</strong> interrupted MiniCPM5's last set of complex-work tasks. The attempt in progress is not scored, and the two tasks that hadn't run yet were run on their own afterward. No finished attempt was run twice.</p></li></ul>
+<h2>What's next</h2>
+<ol><li><p><strong>Drafters for Qwen4 and Flash Next.</strong> Both have drafters published, and llama.cpp v1.1.1 can run them. We'll measure each model with and without one before turning it on.</p></li><li><p><strong>Kolibri 1.1</strong> was planned for this round, but llama.cpp v1.1.1 can't load it yet. We'll test it when it can.</p></li></ol>
+<h2>The data</h2>
+<p>Every attempt is published with its outcome, review, speeds and memory, along with the corrections and the raw verdicts:</p>
+<ul><li><p>This round in the scorecard: <a href="https://gezel.com/docs/model-scorecard/?round=2026-12-04-spark-native-0-1-66">https://gezel.com/docs/model-scorecard/?round=2026-12-04-spark-native-0-1-66</a></p></li><li><p>The round's own page: <a href="https://gezel.com/docs/model-scorecard/2026-12-04-spark-native-0-1-66/">https://gezel.com/docs/model-scorecard/2026-12-04-spark-native-0-1-66/</a></p></li><li><p>The full write-up: <a href="https://gezel.com/docs/assets/scorecards/2026-12-04-spark-native-0-1-66/README.md">https://gezel.com/docs/assets/scorecards/2026-12-04-spark-native-0-1-66/README.md</a></p></li><li><p>Every attempt, one row each: <a href="https://gezel.com/docs/assets/scorecards/2026-12-04-spark-native-0-1-66/trials.csv">https://gezel.com/docs/assets/scorecards/2026-12-04-spark-native-0-1-66/trials.csv</a></p></li></ul>
+<!-- /squisq:content -->
+                </div>
+            </div>
+
+            <footer class="wrap wrap--prose post-end">
+                <p class="post-end-note">Thanks for reading. More notes from the workshop are on the blog.</p>
+                <a class="btn btn--ghost" href="/blog/">&larr; All posts</a>
+            </footer>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-grid">
+            <div class="footer-brand">
+                <img src="/assets/bendyline-wordmark.webp" alt="Bendyline" width="480" height="323" loading="lazy">
+                <p>Honest software. Hopefully it makes the world a little better.</p>
+            </div>
+            <nav aria-labelledby="footer-products">
+                <h2 id="footer-products">Products</h2>
+                <ul>
+                    <li><a href="https://gezel.com">Gezel</a></li>
+                    <li><a href="https://gezel.com/docs/npm-packages/">Gezel Platform</a></li>
+                    <li><a href="https://docblocks.com">DocBlocks</a></li>
+                    <li><a href="https://qualla.com">Qualla</a></li>
+                </ul>
+            </nav>
+            <nav aria-labelledby="footer-open-source">
+                <h2 id="footer-open-source">Open source</h2>
+                <ul>
+                    <li><a href="https://squigglysquare.com">Squiggly Square</a></li>
+                    <li><a href="https://molen.dev">Molen</a></li>
+                    <li><a href="/gezk/">gezk format</a></li>
+                    <li><a href="https://github.com/bendyline">GitHub</a></li>
+                </ul>
+            </nav>
+            <nav aria-labelledby="footer-company">
+                <h2 id="footer-company">Company</h2>
+                <ul>
+                    <li><a href="/blog/">Blog</a></li>
+                    <li><a href="/support/">Support</a></li>
+                    <li><a href="/privacy/">Privacy</a></li>
+                    <li><a href="/terms/">Terms</a></li>
+                    <li><a href="https://www.youtube.com/@bendyline">YouTube</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="wrap footer-base">
+            <span>&copy; 2026 Bendyline LLC</span>
+            <a href="mailto:support@bendyline.com">support@bendyline.com</a>
+        </div>
+    </footer>
+
+    <script>
+        // Fill the dateline and reading time from the same catalog entry the blog
+        // list reads, so the two always agree. The dateline uses the catalog's
+        // firstPublishedDate; without JavaScript, or until the catalog loads, the
+        // post's `date` frontmatter shows instead.
+        (function () {
+            const time = document.querySelector("[data-post-date]");
+            const reading = document.querySelector("[data-post-reading]");
+
+            // Formats like the blog list ("October 28, 2026"): a bare date is a
+            // calendar day; a timestamp is shown in the reader's time zone.
+            function showDate(value) {
+                const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+                const date = day ? new Date(Date.UTC(+day[1], +day[2] - 1, +day[3])) : new Date(value);
+                if (!time || Number.isNaN(date.getTime())) return;
+                time.dateTime = value;
+                time.textContent = date.toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                    timeZone: day ? "UTC" : undefined,
+                });
+                time.hidden = false;
+            }
+
+            if (time) {
+                const written = time.textContent.trim();
+                time.hidden = !written;
+                if (written) showDate(written);
+            }
+
+            const catalogUrl = new URL("/posts/catalog.json", location.href);
+            fetch(catalogUrl)
+                .then((response) => (response.ok ? response.json() : null))
+                .then((catalog) => {
+                    const entry = ((catalog && catalog.documents) || []).find(
+                        (item) => new URL(item.path, catalogUrl).pathname === location.pathname,
+                    );
+                    if (!entry) return;
+                    if (entry.firstPublishedDate) showDate(entry.firstPublishedDate);
+                    if (reading && entry.wordCount) {
+                        reading.textContent = `${Math.max(1, Math.round(entry.wordCount / 225))} min read`;
+                    }
+                })
+                .catch(() => {});
+        })();
+    </script>
+</body>
+</html>

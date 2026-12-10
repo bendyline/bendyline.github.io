@@ -349,6 +349,79 @@
       "contentHash": "8bdb9f8587d9979b14fd3220f813b6147d694868a917462e11476906e111ad51"
     },
     {
+      "path": "mediummodelsdecember.html",
+      "source": "mediummodelsdecember_files/untitled.md",
+      "format": "html",
+      "title": "Qwen4 and four more: bigger local models on a DGX Spark",
+      "firstPublishedDate": "2026-12-10T20:29:42Z",
+      "lastModifiedDate": "2026-12-10T20:44:07Z",
+      "outline": [
+        {
+          "level": 1,
+          "title": "Qwen4 and four more: bigger local models on a DGX Spark"
+        },
+        {
+          "level": 2,
+          "title": "How we tested"
+        },
+        {
+          "level": 2,
+          "title": "The results"
+        },
+        {
+          "level": 2,
+          "title": "What we found"
+        },
+        {
+          "level": 3,
+          "title": "Qwen 3.8 27B: still the one to beat"
+        },
+        {
+          "level": 3,
+          "title": "Qwen4 35B-A3B: just as good, in well under half the time"
+        },
+        {
+          "level": 3,
+          "title": "Qwen 3.8 Flash Next: the best work, but less of it, and slowly"
+        },
+        {
+          "level": 3,
+          "title": "Inkling 2 Mini: in the middle, and faster than in November"
+        },
+        {
+          "level": 3,
+          "title": "MiniCPM5 15B-A2.5B: fast and light, but last"
+        },
+        {
+          "level": 2,
+          "title": "Our grading bugs"
+        },
+        {
+          "level": 2,
+          "title": "Against November"
+        },
+        {
+          "level": 2,
+          "title": "If you're choosing a bigger local model"
+        },
+        {
+          "level": 2,
+          "title": "Caveats"
+        },
+        {
+          "level": 2,
+          "title": "What's next"
+        },
+        {
+          "level": 2,
+          "title": "The data"
+        }
+      ],
+      "wordCount": 2442,
+      "excerpt": "Five models, 43 tasks, 645 attempts. Qwen4 35B-A3B kept pace with Qwen 3.8 27B, the most dependable model in the round, and finished in 9 hours instead of 23.",
+      "contentHash": "32cdda2347f2599da966d58c9678d5a6e4fcb379561563d8e8ade2cda0a24207"
+    },
+    {
       "path": "rtxsparkvstheworld.html",
       "source": "rtxsparkvstheworld_files/rtxsparkvstheworld.md",
       "format": "html",
